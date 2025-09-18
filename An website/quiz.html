@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Love Quiz</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #ffe6f0;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #ff3366;
+    }
+    .quiz-container {
+      background: #fff0f5;
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      max-width: 500px;
+    }
+    button {
+      background: #ff6699;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #ff3366;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #cc0066;
+    }
+    #homeBtn {
+      display: none; /* Hidden until quiz ends */
+    }
+  </style>
+</head>
+<body>
+
+  <h1> Our Love Quiz </h1>
+  <div class="quiz-container">
+    <div id="question"></div>
+    <div id="options"></div>
+    <div class="result" id="result"></div>
+    <button id="homeBtn" onclick="goHome()"> Back to Home</button>
+  </div>
+<script> const quizData = [ { question: "Where did we first meet?", options: ["School", "Cafe", "Party", "Work"], answer: "Work" },
+ { question: "What is our favorite show to watch together?", options: ["Vampire diaries", "Love island", "Buffy", "scary movie"], answer: "Buffy" }, 
+{ question: "When is our anniversary?", options: ["Jan 15", "March 10", "Oct 9", "Dec 25"], answer: "Oct 9" },
+ { question: "What’s our favorite shared activity?", options: ["Cooking", "Hiking", "Eating", "Traveling"], answer: "Eating" } 
+];
+  
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const resultEl = document.getElementById('result');
+    const homeBtn = document.getElementById('homeBtn');
+
+    function loadQuestion() {
+      const current = quizData[currentQuestion];
+      questionEl.textContent = current.question;
+      optionsEl.innerHTML = "";
+      current.options.forEach(option => {
+        const button = document.createElement('button');
+        button.textContent = option;
+        button.onclick = () => checkAnswer(option);
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quizData[currentQuestion].answer) {
+        score++;
+      }
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      questionEl.textContent = "🎉 Quiz Completed! 🎉";
+      optionsEl.innerHTML = "";
+      resultEl.textContent = `You got ${score} out of ${quizData.length} correct! ❤️`;
+      homeBtn.style.display = "inline-block"; // Show the back to home button
+    }
+
+    function goHome() {
+      window.location.href = "index.html"; // Change to your homepage URL
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>

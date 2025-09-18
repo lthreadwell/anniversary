@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Together</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #ffe6f0;
+      text-align: center;
+      padding: 50px;
+      color: #ff3366;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+    p {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+    #timer {
+      font-size: 28px;
+      font-weight: bold;
+      background: #fff0f5;
+      display: inline-block;
+      padding: 20px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    #homeBtn {
+      display: inline-block;
+      margin-top: 30px;
+      background: #ff6699;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #homeBtn:hover {
+      background: #ff3366;
+    }
+    #homeBtn span {
+      margin-right: 8px; /* space between arrow and text */
+    }
+  </style>
+</head>
+<body>
+
+  <h1>How long has it been?</h1>
+  <div id="timer">Loading...</div>
+  <p>and counting..</p>
+  
+  <button id="homeBtn"><span>←</span> Back to Home</button>
+
+  <script>
+    // Set the start date of your relationship
+    const startDate = new Date("2024-10-09T00:00:00"); // October 9th, 2024
+
+    function updateTimer() {
+      const now = new Date();
+      let diff = now - startDate; // difference in milliseconds
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * (1000 * 60);
+
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById("timer").textContent =
+        `${days} days ${hours} hours ${minutes} minutes ${seconds} seconds`;
+    }
+
+    // Update every second
+    setInterval(updateTimer, 1000);
+
+    // Initial call
+    updateTimer();
+
+    // Back to Home button functionality
+    document.getElementById("homeBtn").onclick = function() {
+      window.location.href = "index.html"; // Replace with your homepage URL
+    }
+  </script>
+
+</body>
+</html>
